@@ -8,7 +8,7 @@ export async function openApp({ width = 1440, height = 900 } = {}) {
   if (!existsSync('dist/index.html')) throw new Error('Run "npm run build" first.');
   const server = await preview({ preview: { port: 5210 + (process.pid % 700), strictPort: false }, logLevel: 'error' }), url = server.resolvedUrls.local[0];
   let browser;
-  for (const channel of ['msedge', 'chrome']) { try { browser = await chromium.launch({ channel, headless: true, args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] }); break; } catch (e) { if (channel === 'chrome') throw e; } }
+  for (const channel of ['msedge', 'chrome']) { try { browser = await chromium.launch({ channel, headless: true, ignoreDefaultArgs: ['--hide-scrollbars'], args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] }); break; } catch (e) { if (channel === 'chrome') throw e; } }
   const context = await browser.newContext({ viewport: { width, height }, acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write', 'microphone', 'camera'] }), page = await context.newPage(), errors = [];
   page.setDefaultTimeout(15e3);
   const watch = (p) => { p.on('pageerror', (e) => errors.push(`page: ${e.message}`)); p.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); }); };

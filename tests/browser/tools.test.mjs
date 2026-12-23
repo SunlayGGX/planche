@@ -63,3 +63,10 @@ step('voice recording becomes a sound, and shows in the timeline', async () => {
 step('dark look, settings, shortcuts', async () => {
   await page.keyboard.press('?'); await page.waitForSelector('.keys'); await page.keyboard.press('Escape'); await file('Settings'); await page.click('dialog .choice button:has-text("Dark")'); await page.keyboard.press('Escape'); assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark'); await app.shot('dark');
 });
+
+step('a page that was fitted to the window has no sideways scroll bar', async () => {
+  for (const [name, width, height] of [['Moodboard', 1920, 1009], ['Square post', 1440, 900], ['Slides', 1366, 700]]) {
+    if (!(await page.locator('.home').count())) { await page.click('.top .btn[aria-label="All your designs"]'); await page.waitForSelector('.home'); }
+    await page.setViewportSize({ width, height }); await app.start(name); assert.equal(await page.evaluate(() => { const s = document.querySelector('.stage'); return s.scrollWidth - s.clientWidth; }), 0, `${name} at ${width}`);
+  }
+});
