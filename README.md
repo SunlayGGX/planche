@@ -8,6 +8,8 @@ A free design studio that runs on your own computer: moodboards, posts, posters,
 
 ## What it does
 
+![The editor with a moodboard open and a picture selected](site/img/editor.webp)
+
 | | |
 |---|---|
 | **Moodboards** | Drop pictures and get a board: five layouts, colors taken from the pictures, title and note. Then move, pin, tape, crop and write on it. |
