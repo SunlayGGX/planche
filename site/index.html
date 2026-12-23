@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planche: a free design studio for moodboards</title>
+<meta name="description" content="Planche makes moodboards, posts, posters, slides and videos on your own computer. Every format downloads in full quality, with no account, no watermark and no paid plan.">
+<meta property="og:title" content="Planche: a free design studio for moodboards">
+<meta property="og:description" content="Drop pictures in, get a board, download it in full quality. Free, for Windows and the browser.">
+<meta property="og:image" content="https://sunlayggx.github.io/planche/img/board.webp">
+<link rel="icon" href="icon.png">
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url(app/{{TITLE_FONT}}) format("woff2"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Instrument Sans"; src: url(app/{{TEXT_FONT}}) format("woff2"); font-weight: 400 700; font-display: swap; }
+  :root { color-scheme: light; --desk: #e6e8e1; --paper: #fff; --ink: #1d1f1e; --dim: #555b53; --line: #c9cdc1; --green: #0e7c66; --on: #fff; --tape: #f6c445; }
+  @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --desk: #181c1a; --paper: #232826; --ink: #eceee8; --dim: #a9b1a7; --line: #3a413d; --green: #4cc7a8; --on: #10231d; --tape: #d9a92f; } }
+  * { box-sizing: border-box; } html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--desk); color: var(--ink); font: 1.0625rem/1.6 "Instrument Sans", "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 74rem; margin: 0 auto; padding: 0 clamp(1.1rem, 4vw, 2.5rem); }
+  a { color: var(--green); text-underline-offset: .2em; } :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+  h1, h2 { font-family: "Bricolage Grotesque", sans-serif; letter-spacing: -.025em; text-wrap: balance; margin: 0; } h1 { font-size: clamp(2.6rem, 6.4vw, 4.9rem); line-height: .98; font-weight: 750; } h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.1; font-weight: 700; }
+  p { margin: 0; max-width: 38rem; }
+
+  .top { display: flex; align-items: center; gap: 1.5rem; padding-block: 1.1rem; } .top b { display: flex; align-items: center; gap: .55rem; margin-right: auto; font: 700 1.35rem "Bricolage Grotesque", sans-serif; } .top a { color: var(--ink); text-decoration: none; white-space: nowrap; } .top a:hover { text-decoration: underline; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 2.5rem; align-items: center; padding-block: clamp(1.5rem, 5vw, 4rem) clamp(3rem, 7vw, 6rem); } .hero > div:first-child { display: grid; gap: 1.5rem; } .lead { font-size: 1.25rem; line-height: 1.5; }
+  .get { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; } .button { display: inline-block; padding: .85rem 1.5rem; border-radius: 9px; background: var(--green); color: var(--on); font-weight: 650; text-decoration: none; } .button.second { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); } .button:hover { translate: 0 -2px; } small { color: var(--dim); font-size: .95rem; }
+
+  /* Boards lie on the desk, held by a strip of tape. */
+  .pile { position: relative; aspect-ratio: 1.06; } .sheet { position: absolute; margin: 0; background: #fff; padding: 9px; box-shadow: 0 1px 2px #0003, 0 18px 40px -14px #0006; } .sheet img { display: block; width: 100%; height: auto; } .sheet::before { content: ""; position: absolute; top: -13px; left: 50%; width: 92px; height: 27px; background: var(--tape); opacity: .88; translate: -50% 0; rotate: -3deg; }
+  .sheet:nth-child(1) { width: 64%; left: 0; top: 4%; rotate: -4deg; } .sheet:nth-child(2) { width: 61%; right: 0; top: 23%; rotate: 3deg; } .sheet:nth-child(3) { width: 68%; left: 12%; bottom: 0; rotate: -1deg; }
+
+  section { padding-block: clamp(3rem, 7vw, 5.5rem); } .paper { background: var(--paper); } .paper + .paper { border-top: 1px solid var(--line); } .side { display: grid; grid-template-columns: 21rem minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 4rem); align-items: start; } .side > div { display: grid; gap: 1rem; } .wide { grid-column: 1 / -1; }
+  .shot { display: block; width: 100%; height: auto; border-radius: 9px; box-shadow: 0 0 0 1px var(--line), 0 22px 50px -26px #0007; }
+  ul.formats { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 0 2rem; margin: 0; padding: 0; list-style: none; } .formats li { padding: .8rem 0; border-top: 1px solid var(--line); } .formats b { display: block; }
+  dl { margin: 0; display: grid; gap: 0; } dl div { display: grid; grid-template-columns: 12rem 1fr; gap: 0 2rem; padding: .85rem 0; border-top: 1px solid var(--line); } dt { font-weight: 650; } dd { margin: 0; color: var(--dim); }
+  .no li { margin-bottom: .5rem; } .no { margin: 0; padding-left: 1.2rem; max-width: 42rem; }
+  footer { padding-block: 2.5rem 4rem; color: var(--dim); font-size: .95rem; } footer p { max-width: 54rem; }
+  @media (max-width: 56rem) { .hero, .side { grid-template-columns: 1fr; } .top a.extra { display: none; } dl div { grid-template-columns: 1fr; } }
+  @media (max-width: 30rem) { .top { gap: 1rem; font-size: .95rem; } .top a { white-space: normal; text-align: right; line-height: 1.25; } .top a[href="app/"] { max-width: 6.5rem; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button:hover { translate: none; } }
+</style>
+</head>
+<body>
+<header class="top wrap"><b><img src="icon.png" width="34" height="34" alt="">Planche</b><a class="extra" href="#formats">Downloads</a><a class="extra" href="#inside">What is inside</a><a href="app/">Open in the browser</a><a href="https://github.com/SunlayGGX/planche">GitHub</a></header>
+
+<main>
+  <div class="hero wrap">
+    <div>
+      <h1>Pictures in. Board out.</h1>
+      <p class="lead">Planche is a free design studio that runs on your own computer. Make moodboards, posts, posters, slides and videos, and download every one of them in full quality.</p>
+      <div class="get"><a class="button" href="https://github.com/SunlayGGX/planche/releases/latest/download/Planche-setup.exe">Download the latest version</a><a class="button second" href="app/">Try it in the browser</a></div>
+      <small>Version {{VERSION}} for Windows 10 and 11, {{SIZE}}. No account, no watermark, no paid plan.</small>
+    </div>
+    <div class="pile">{{BOARDS}}</div>
+  </div>
+
+  <section class="paper"><div class="wrap side">
+    <div><h2>A moodboard in three clicks</h2><p>Drop your pictures. Planche lays them out, finds the colors they share, and puts those on the board as swatches.</p><p>Five layouts to choose from. After that everything is yours to move: pin, tape, crop, write on it.</p></div>
+    <img class="shot" src="img/board.webp" width="1360" height="850" alt="A moodboard called Clay and linen, made from seven pictures, with a strip of six colors taken from them.">
+  </div></section>
+
+  <section class="paper" id="formats"><div class="wrap side">
+    <div><h2>Download anything, as anything</h2><p>One page, some pages or all of them. Every format is open to every design, and pictures go up to eight times its size.</p></div>
+    <ul class="formats">
+      <li><b>PNG</b>Any size, with or without background</li><li><b>JPG and WebP</b>Small files for mail and web</li><li><b>PDF</b>Real text, bleed and cut marks for print</li><li><b>SVG</b>Vectors for other design tools</li>
+      <li><b>MP4 and WebM</b>Motion and sound, up to 4K and 60 fps</li><li><b>GIF</b>Short loops</li><li><b>PowerPoint</b>Slides with texts you can edit</li><li><b>Web page</b>One file that opens in any browser</li><li><b>Planche file</b>Everything, to go on elsewhere</li>
+    </ul>
+    <img class="shot wide" src="img/download.webp" width="1360" height="850" loading="lazy" alt="The download window with eleven formats, above a holiday moodboard.">
+  </div></section>
+
+  <section class="paper" id="inside"><div class="wrap side">
+    <div><h2>What is inside</h2><p>{{TEMPLATES}} templates, {{FONTS}} font families, {{ICONS}} icons and stickers, all drawn or licensed for free use.</p></div>
+    <dl>
+      <div><dt>Pages</dt><dd>{{SIZES}} formats and any size of your own. Resize a finished design to another format in one step.</dd></div>
+      <div><dt>Pictures</dt><dd>Crop, frames, collage grids, 20 looks, fine light and color controls, and background removal with a brush for the hard parts.</dd></div>
+      <div><dt>Words</dt><dd>Text effects, curved text, font pairs, your own fonts and the fonts of your computer.</dd></div>
+      <div><dt>Shapes and data</dt><dd>Shapes, connectors that follow, sticky notes, tables, charts, QR codes, freehand drawing.</dd></div>
+      <div><dt>Color</dt><dd>Palettes from any picture, brand kits, and one click to recolor a whole design.</dd></div>
+      <div><dt>Motion and sound</dt><dd>Entrances, loops, page transitions, video clips, sound tracks and a timeline.</dd></div>
+      <div><dt>Presenting</dt><dd>Full screen, or two screens with your notes and a clock.</dd></div>
+      <div><dt>Many at once</dt><dd>Paste rows from a sheet and get one page for each: badges, certificates, cards.</dd></div>
+      <div><dt>Free photos</dt><dd>Search Wikimedia Commons from the side panel. Author and license stay with every photo.</dd></div>
+    </dl>
+    <img class="shot wide" src="img/slides.webp" width="1360" height="850" loading="lazy" alt="Slides with a chart, playing, above the timeline.">
+  </div></section>
+
+  <section class="paper"><div class="wrap side">
+    <div><h2>What it does not do</h2><p>Planche is one person's computer, not a cloud. Better to know before you install it.</p></div>
+    <ul class="no"><li>No paid stock library. Photos come from Wikimedia Commons, templates and pictures are Planche's own.</li><li>No editing by several people at the same time. Send a Planche file instead.</li><li>No print orders and no posting to social networks.</li><li>No picture or text generation.</li><li>In the browser version, PDF pages are pictures. The Windows app keeps text and shapes as vectors.</li></ul>
+  </div></section>
+
+  <section id="install"><div class="wrap side">
+    <div><h2>Install it</h2><div class="get"><a class="button" href="https://github.com/SunlayGGX/planche/releases/latest/download/Planche-setup.exe">Download the latest version</a></div><small>Planche-setup.exe, {{SIZE}}</small></div>
+    <div><p>Install it for everyone on the computer or only for you. Windows Settings removes it like any other app.</p><p>The installer is not signed yet, so Windows may say "Windows protected your PC". Choose More info, then Run anyway. The <a href="https://github.com/SunlayGGX/planche/releases/latest">release page</a> shows the SHA-256 of the file.</p><p>Planche asks GitHub at start whether a new version exists, and installs it only when you say so. You can turn that off. Nothing about you or your designs is sent anywhere.</p></div>
+  </div></section>
+</main>
+
+<footer class="wrap"><p>Free software under the <a href="https://github.com/SunlayGGX/planche/blob/main/LICENSE">MIT License</a>. Icons from Tabler and stickers from Fluent Emoji (MIT), fonts under the Open Font License and Apache License. Planche is an independent project, with its own design and artwork, not affiliated with Canva or any other design service. <i lang="fr">Planche</i> is French for board.</p></footer>
+</body>
+</html>
