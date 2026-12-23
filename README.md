@@ -57,6 +57,6 @@ node scripts/publish-pages.mjs
 
 ## License
 
-[MIT](LICENSE). Icons from [Tabler](https://tabler.io/icons) and stickers from [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT), fonts under the Open Font License and Apache License. `npm install` and the app contain the full list (`licenses.txt`).
+[MIT](LICENSE). Icons from [Tabler](https://tabler.io/icons) and stickers from [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT), fonts under the Open Font License and Apache License. The full list is in `licenses.txt`, inside the app.
 
 Planche is an independent project with its own design and artwork. It is not affiliated with Canva or any other design service.

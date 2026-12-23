@@ -27,8 +27,10 @@ const watch = (data, type, points) => page.evaluate(async ([b64, mime, pts]) => 
   const raw = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), out = {};
   const a = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(raw.slice().buffer).catch(() => null);
   if (a) { const d = a.getChannelData(0), part = (from, to) => { let s = 0, x = 0; for (let i = from; i < to; i++) { s += d[i] * d[i]; if (i > from && d[i] >= 0 !== d[i - 1] >= 0) x++; } return { loud: Math.sqrt(s / (to - from)), pitch: x / 2 / ((to - from) / a.sampleRate) }; }, r = a.sampleRate; out.first = part(Math.round(r * 0.5), Math.round(r * 1.5)); out.end = part(d.length - Math.round(r * 0.8), d.length - Math.round(r * 0.3)); }
-  const v = document.createElement('video'); v.muted = true; v.src = URL.createObjectURL(new Blob([raw], { type: mime })); await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = () => no(new Error('not playable')); }); await new Promise((ok) => { const look = (_now, m) => (m.mediaTime > 0.9 ? ok() : v.requestVideoFrameCallback(look)); v.requestVideoFrameCallback(look); v.currentTime = 1; });
-  const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; const g = c.getContext('2d'); g.drawImage(v, 0, 0);
+  const v = document.createElement('video'); v.muted = true; v.src = URL.createObjectURL(new Blob([raw], { type: mime })); await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = () => no(new Error('not playable')); setTimeout(() => no(new Error('the film does not load')), 10e3); }); v.currentTime = 1;
+  // The picture arrives some time after the seek, so look until there is one.
+  const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; const g = c.getContext('2d');
+  for (let i = 0; i < 100 && !g.getImageData(0, 0, 1, 1).data[3]; i++) { await new Promise((ok) => setTimeout(ok, 50)); if (!v.seeking) g.drawImage(v, 0, 0); }
   out.colors = pts.map(([x, y]) => [...g.getImageData(Math.round(x * c.width), Math.round(y * c.height), 1, 1).data].slice(0, 3)); return out;
 }, [data.toString('base64'), type, points]);
 /** The pixels of a downloaded picture: a function from a place in the design to a color. */

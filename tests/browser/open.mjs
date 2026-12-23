@@ -35,7 +35,7 @@ export async function openApp({ width = 1440, height = 900 } = {}) {
     /** Runs the download dialog; gives the bytes and the file name. */
     async download(format, prepare) {
       await page.keyboard.press('Control+e'); await page.click(`.formats button:has(b:text-is("${format}"))`); await prepare?.(page);
-      const [file] = await Promise.all([page.waitForEvent('download', { timeout: 120e3 }), page.click('dialog footer .btn.main')]), parts = [];
+      const [file] = await Promise.all([page.waitForEvent('download', { timeout: 40e3 }), page.click('dialog footer .btn.main')]), parts = [];
       for await (const c of await file.createReadStream()) parts.push(c);
       await page.waitForSelector('dialog', { state: 'detached' });
       return { name: file.suggestedFilename(), data: Buffer.concat(parts) };
